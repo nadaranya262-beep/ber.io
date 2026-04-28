@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Mohsine 🎂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<section class="hero">
+  <p class="hero-small">🎂 — a birthday surprise — 🎂</p>
+  <h1 class="hero-name">Happy Birthday<br><em>My Love</em><br>Mohsine</h1>
+  <div class="divider"></div>
+  <p class="hero-sub">today is all yours ❤️</p>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="section">
+  <div class="msg-card">
+    <p class="msg-label">From the heart</p>
+    <p class="msg-text">
+      Happy birthday, <strong>Mohsine</strong> ❤️<br><br>
+      I wish you a life full of happiness and success.<br>
+      And on your next birthday, I hope we celebrate it together.<br><br>
+      I love you so much. ❤️💋
+    </p>
+    <p class="msg-signature">— Always yours 🖤</p>
+  </div>
+</div>
+
+<div class="hearts-row">
+  <span>❤️</span><span>🖤</span><span>❤️</span><span>🖤</span><span>❤️</span>
+</div>
+
+<div class="cake-section">
+  <span class="cake-display">🎂</span>
+  <p class="cake-label">Happy Birthday Mohsine 🎉</p>
+</div>
+
+<footer>
+  <p>Made with <span class="hf">❤️</span> just for Mohsine</p>
+</footer>
+
+<script>
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+for (let i = 0; i < 90; i++) {
+  particles.push({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 0.4,
+    dx: (Math.random() - 0.5) * 0.25, dy: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random() * 0.45 + 0.08,
+    color: Math.random() > 0.5 ? '224,26,26' : '255,255,255'
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${p.color},${p.alpha})`; ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
